@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PlacementPrep - Interview Preparation</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+body {
+    background: #f4f6fb !important;
+    color: #222 !important;
+}
+
+.interview-container {
+    max-width: 1000px;
+    margin: 35px auto;
+    padding: 25px;
+    background: #fff !important;
+    color: #222 !important;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+}
+
+.interview-container h1 {
+    text-align: center;
+    color: #172554 !important;
+}
+
+.subtitle {
+    text-align: center;
+    color: #555 !important;
+    margin-bottom: 30px;
+}
+
+.filter-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.filter-section label {
+    display: block;
+    color: #222 !important;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.filter-section select {
+    width: 100%;
+    padding: 12px;
+    color: #222 !important;
+    background: #fff !important;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+}
+
+.mode-section,
+.action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.interview-container button {
+    padding: 12px 22px;
+    background: #2563eb !important;
+    color: white !important;
+    border: none;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.interview-container button:hover {
+    background: #1d4ed8 !important;
+}
+
+.status-message {
+    text-align: center;
+    color: #444 !important;
+    margin: 25px 0;
+}
+
+.progress-text {
+    text-align: center;
+    color: #1e40af !important;
+    font-weight: bold;
+    margin: 15px;
+}
+
+.question-card {
+    background: white !important;
+    color: #222 !important;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 25px;
+    margin-top: 20px;
+}
+
+.question-meta {
+    color: #555 !important;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.question-text {
+    color: #111 !important;
+    font-size: 19px;
+    font-weight: bold;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.answer-box,
+.tips-box {
+    padding: 18px;
+    margin-top: 18px;
+    border-radius: 8px;
+    line-height: 1.7;
+}
+
+.answer-box {
+    background: #eff6ff !important;
+    color: #1e3a8a !important;
+    border-left: 4px solid #2563eb;
+}
+
+.tips-box {
+    background: #f0fdf4 !important;
+    color: #166534 !important;
+    border-left: 4px solid #16a34a;
+}
+
+.answer-box h3,
+.tips-box h3 {
+    margin-top: 0;
+}
+
+#result {
+    display: none;
+    text-align: center;
+    background: #eff6ff !important;
+    color: #222 !important;
+    padding: 25px;
+    margin-top: 25px;
+    border-radius: 10px;
+}
+
+#result h2,
+#result h3,
+#result p {
+    color: #222 !important;
+}
+
+@media(max-width: 600px) {
+    .interview-container {
+        margin: 12px;
+        padding: 15px;
+    }
+
+    .question-card {
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="interview-container">
+
+    <h1>Interview Preparation</h1>
+
+    <p class="subtitle">
+        Improve your interview skills with company-oriented practice questions.
+    </p>
+
+    <div class="filter-section">
+
+        <div>
+            <label for="company">Select Company</label>
+            <select id="company">
+                <option value="All">All Companies</option>
+                <option value="TCS">TCS</option>
+                <option value="Infosys">Infosys</option>
+                <option value="Wipro">Wipro</option>
+                <option value="Accenture">Accenture</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="category">Interview Category</label>
+            <select id="category">
+                <option value="All">All Categories</option>
+                <option value="HR">HR Interview</option>
+                <option value="Technical">Technical Interview</option>
+                <option value="Behavioral">Behavioral Interview</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="difficulty">Difficulty</label>
+            <select id="difficulty">
+                <option value="All">All Levels</option>
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+            </select>
+        </div>
+
+    </div>
+
+    <div class="mode-section">
+        <button onclick="startPractice()">Practice Mode</button>
+        <button onclick="startTest()">Test Mode</button>
+    </div>
+
+    <p id="status" class="status-message">
+        Select your filters and choose a mode to start.
+    </p>
+
+    <div id="practiceArea" style="display:none;">
+
+        <p id="progress" class="progress-text"></p>
+
+        <div class="question-card">
+
+            <p id="questionMeta" class="question-meta"></p>
+
+            <div id="questionText" class="question-text"></div>
+
+            <div id="answerBox" class="answer-box" style="display:none;">
+                <h3>Sample Answer</h3>
+                <div id="answerText"></div>
+            </div>
+
+            <div id="tipsBox" class="tips-box" style="display:none;">
+                <h3>Interview Tips</h3>
+                <div id="tipsText"></div>
+            </div>
+
+        </div>
+
+        <div class="action-buttons">
+
+            <button id="showAnswerBtn" onclick="showAnswer()">
+                Show Sample Answer
+            </button>
+
+            <button id="nextBtn" onclick="nextQuestion()">
+                Next Question
+            </button>
+
+        </div>
+
+    </div>
+
+    <div id="result"></div>
+
+    <div class="action-buttons">
+        <button onclick="goBack()">Back to Dashboard</button>
+    </div>
+
+</div>
+
+<script>
+
+let questions = [];
+let currentIndex = 0;
+let selectedMode = "practice";
+let viewedCount = 0;
+let timerInterval;
+let timeLeft = 0;
+
+async function loadQuestions() {
+
+    const company = document.getElementById("company").value;
+    const category = document.getElementById("category").value;
+    const difficulty = document.getElementById("difficulty").value;
+
+    document.getElementById("status").textContent =
+        "Loading interview questions...";
+
+    document.getElementById("practiceArea").style.display = "none";
+    document.getElementById("result").style.display = "none";
+
+    clearInterval(timerInterval);
+
+    const url = "interview-questions?company=" +
+        encodeURIComponent(company) +
+        "&category=" + encodeURIComponent(category) +
+        "&difficulty=" + encodeURIComponent(difficulty);
+
+    try {
+
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error("Server error: " + response.status);
+        }
+
+        const data = await response.json();
+
+        if (!Array.isArray(data)) {
+            throw new Error(data.error || "Invalid response");
+        }
+
+        questions = data;
+
+        if (questions.length === 0) {
+            document.getElementById("status").textContent =
+                "No interview questions found. Please add questions to the database.";
+            return false;
+        }
+
+        currentIndex = 0;
+        viewedCount = 0;
+
+        document.getElementById("status").textContent =
+            questions.length + " interview questions loaded successfully.";
+
+        return true;
+
+    } catch (error) {
+
+        document.getElementById("status").textContent =
+            "Unable to load interview questions. Please check the server.";
+
+        console.error(error);
+
+        return false;
+    }
+}
+
+async function startPractice() {
+
+    selectedMode = "practice";
+
+    const loaded = await loadQuestions();
+
+    if (!loaded) return;
+
+    document.getElementById("practiceArea").style.display = "block";
+
+    document.getElementById("showAnswerBtn").style.display = "inline-block";
+    document.getElementById("nextBtn").style.display = "inline-block";
+
+    displayQuestion();
+}
+
+async function startTest() {
+
+    selectedMode = "test";
+
+    const loaded = await loadQuestions();
+
+    if (!loaded) return;
+
+    timeLeft = questions.length * 60;
+
+    document.getElementById("practiceArea").style.display = "block";
+
+    startTimer();
+
+    displayQuestion();
+}
+
+function startTimer() {
+
+    clearInterval(timerInterval);
+
+    updateTimer();
+
+    timerInterval = setInterval(function() {
+
+        timeLeft--;
+
+        updateTimer();
+
+        if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            showResult();
+        }
+
+    }, 1000);
+}
+
+function updateTimer() {
+
+    const minutes = Math.floor(timeLeft / 60);
+    const seconds = timeLeft % 60;
+
+    document.getElementById("progress").textContent =
+        "Time Left: " +
+        String(minutes).padStart(2, "0") + ":" +
+        String(seconds).padStart(2, "0") +
+        " | Question " + (currentIndex + 1) +
+        " of " + questions.length;
+}
+
+function displayQuestion() {
+
+    if (currentIndex >= questions.length) {
+        showResult();
+        return;
+    }
+
+    const q = questions[currentIndex];
+
+    document.getElementById("questionMeta").textContent =
+        q.company + " | " + q.category + " | " + q.difficulty;
+
+    document.getElementById("questionText").textContent =
+        q.question;
+
+    document.getElementById("answerText").textContent =
+        q.answer || "No sample answer available.";
+
+    document.getElementById("tipsText").textContent =
+        q.tips || "Prepare a clear and confident answer.";
+
+    document.getElementById("answerBox").style.display = "none";
+    document.getElementById("tipsBox").style.display = "none";
+
+    document.getElementById("showAnswerBtn").style.display =
+        selectedMode === "practice" ? "inline-block" : "none";
+
+    document.getElementById("nextBtn").style.display = "inline-block";
+
+    if (selectedMode === "practice") {
+        document.getElementById("progress").textContent =
+            "Question " + (currentIndex + 1) +
+            " of " + questions.length;
+    }
+
+}
+
+function showAnswer() {
+
+    document.getElementById("answerBox").style.display = "block";
+    document.getElementById("tipsBox").style.display = "block";
+
+    viewedCount++;
+}
+
+function nextQuestion() {
+
+    if (selectedMode === "test") {
+        viewedCount++;
+    }
+
+    currentIndex++;
+
+    if (currentIndex >= questions.length) {
+        showResult();
+    } else {
+        displayQuestion();
+    }
+}
+
+function showResult() {
+
+    clearInterval(timerInterval);
+
+    document.getElementById("practiceArea").style.display = "none";
+
+    const result = document.getElementById("result");
+
+    result.innerHTML =
+        "<h2>Interview Practice Completed!</h2>" +
+        "<p>Total Questions: " + questions.length + "</p>" +
+        "<p>Questions Reviewed: " + viewedCount + "</p>" +
+        "<p>Keep practising to improve your interview confidence!</p>" +
+        "<button onclick='startPractice()'>Practice Again</button>";
+
+    result.style.display = "block";
+}
+
+function goBack() {
+    window.location.href = "dashboard.html";
+}
+
+</script>
+
+</body>
+</html>

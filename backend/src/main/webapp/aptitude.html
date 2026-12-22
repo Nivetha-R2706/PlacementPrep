@@ -1,0 +1,579 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlacementPrep - Aptitude Practice</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .aptitude-container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .aptitude-header {
+            margin-bottom: 25px;
+        }
+
+        .practice-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin: 25px 0;
+        }
+
+        .practice-card,
+        .question-box {
+            padding: 24px;
+            border: 1px solid #ddd;
+            border-radius: 14px;
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .practice-card label,
+        .question-box label {
+            display: block;
+            margin: 12px 0;
+        }
+
+        .practice-card select,
+        .practice-card button {
+            width: 100%;
+            padding: 11px;
+            border-radius: 8px;
+            margin-top: 5px;
+        }
+
+        .question-box label {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .test-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        #feedback {
+            margin-top: 18px;
+            white-space: pre-line;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        #loadingMessage {
+            margin-top: 15px;
+            color: #2563eb;
+        }
+
+        #errorMessage {
+            margin-top: 15px;
+            color: #dc2626;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="aptitude-container">
+
+        <header class="aptitude-header">
+            <h1>Aptitude Practice</h1>
+            <p>Prepare for placement assessments with company-oriented practice.</p>
+            <a href="dashboard.html">← Back to Dashboard</a>
+        </header>
+
+        <section class="practice-options" id="setupSection">
+
+            <div class="practice-card">
+
+                <h3>Choose Your Practice</h3>
+
+                <label for="company">Company Pattern</label>
+                <select id="company">
+                    <option value="All">All Companies</option>
+                    <option value="TCS">TCS</option>
+                    <option value="Infosys">Infosys</option>
+                    <option value="Wipro">Wipro</option>
+                    <option value="Accenture">Accenture</option>
+                </select>
+
+                <label for="topic">Topic</label>
+                <select id="topic">
+                    <option value="All">All Topics</option>
+                    <option value="Quantitative Aptitude">Quantitative Aptitude</option>
+                    <option value="Logical Reasoning">Logical Reasoning</option>
+                    <option value="Verbal Ability">Verbal Ability</option>
+                    <option value="Analytical Reasoning">Analytical Reasoning</option>
+                </select>
+
+                <label for="difficulty">Difficulty</label>
+                <select id="difficulty">
+                    <option value="All">All Difficulties</option>
+                    <option value="Easy">Easy</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Hard">Hard</option>
+                </select>
+
+                <label for="testMode">Practice Mode</label>
+                <select id="testMode">
+                    <option value="practice">Practice with Explanations</option>
+                    <option value="test">Timed Test</option>
+                </select>
+
+                <button type="button" id="startButton">Start Practice</button>
+
+                <p id="loadingMessage" class="hidden" role="status">
+                    Loading questions...
+                </p>
+
+                <p id="errorMessage" class="hidden" role="alert"></p>
+
+            </div>
+
+            <div class="practice-card">
+
+                <h3>What You Can Practise</h3>
+                <p>• Quantitative Aptitude</p>
+                <p>• Logical Reasoning</p>
+                <p>• Verbal Ability</p>
+                <p>• Analytical Reasoning</p>
+                <p>• Company-oriented question patterns</p>
+                <p>• Timed tests and score review</p>
+
+                <small>
+                    Original practice questions for placement preparation,
+                    not verified company previous-year questions.
+                </small>
+
+            </div>
+
+        </section>
+
+        <section id="quizSection" class="question-box hidden">
+
+            <div class="test-info">
+                <span id="progress"></span>
+                <span id="timer">Time: --:--</span>
+                <span id="score">Score: 0</span>
+            </div>
+
+            <h2 id="questionText"></h2>
+
+            <div id="options"></div>
+
+            <p id="feedback" role="status"></p>
+
+            <button type="button" id="submitButton">Check Answer</button>
+
+            <button type="button" id="nextButton" class="hidden">
+                Next Question
+            </button>
+
+            <button type="button" id="finishButton" class="hidden">
+                Finish Test
+            </button>
+
+        </section>
+
+        <section id="resultSection" class="question-box hidden">
+
+            <h2>Practice Results</h2>
+
+            <p id="resultText"></p>
+
+            <button type="button" id="retryButton">Practise Again</button>
+
+            <a href="dashboard.html">Return to Dashboard</a>
+
+        </section>
+
+    </main>
+
+    <script>
+
+        // QUESTION DATA
+
+        let questions = [];
+
+        let currentIndex = 0;
+        let score = 0;
+        let answered = false;
+        let secondsLeft = 0;
+        let timerId = null;
+        let isTestMode = false;
+        let attemptedCount = 0;
+
+        // HTML ELEMENTS
+
+        const setupSection = document.getElementById("setupSection");
+        const quizSection = document.getElementById("quizSection");
+        const resultSection = document.getElementById("resultSection");
+
+        const feedback = document.getElementById("feedback");
+        const loadingMessage = document.getElementById("loadingMessage");
+        const errorMessage = document.getElementById("errorMessage");
+
+        // BUTTON EVENTS
+
+        document.getElementById("startButton")
+            .addEventListener("click", startPractice);
+
+        document.getElementById("submitButton")
+            .addEventListener("click", checkAnswer);
+
+        document.getElementById("nextButton")
+            .addEventListener("click", nextQuestion);
+
+        document.getElementById("finishButton")
+            .addEventListener("click", showResults);
+
+        document.getElementById("retryButton")
+            .addEventListener("click", resetPractice);
+
+
+        // LOAD QUESTIONS FROM MYSQL DATABASE
+
+        async function startPractice() {
+
+            const company = document.getElementById("company").value;
+            const topic = document.getElementById("topic").value;
+            const difficulty = document.getElementById("difficulty").value;
+
+            isTestMode =
+                document.getElementById("testMode").value === "test";
+
+            const startButton = document.getElementById("startButton");
+
+            startButton.disabled = true;
+
+            errorMessage.classList.add("hidden");
+            loadingMessage.classList.remove("hidden");
+
+            try {
+
+                const params = new URLSearchParams({
+                    company: company,
+                    topic: topic,
+                    difficulty: difficulty
+                });
+
+                const response = await fetch(
+                    "aptitude-questions?" + params.toString()
+                );
+
+                if (!response.ok) {
+                    throw new Error(
+                        "Unable to load questions. Server error: "
+                        + response.status
+                    );
+                }
+
+                const data = await response.json();
+
+                if (!Array.isArray(data)) {
+                    throw new Error(
+                        data.error || "Invalid question data received."
+                    );
+                }
+
+                questions = data;
+
+                if (questions.length === 0) {
+
+                    throw new Error(
+                        "No questions available for this combination. "
+                        + "Please choose another option."
+                    );
+
+                }
+
+                currentIndex = 0;
+                score = 0;
+                answered = false;
+                attemptedCount = 0;
+
+                setupSection.classList.add("hidden");
+                resultSection.classList.add("hidden");
+                quizSection.classList.remove("hidden");
+
+                document.getElementById("score").textContent =
+                    "Score: 0";
+
+                if (isTestMode) {
+
+                    secondsLeft = questions.length * 45;
+
+                    updateTimer();
+
+                    clearInterval(timerId);
+
+                    timerId = setInterval(() => {
+
+                        secondsLeft--;
+
+                        updateTimer();
+
+                        if (secondsLeft <= 0) {
+                            showResults();
+                        }
+
+                    }, 1000);
+
+                } else {
+
+                    clearInterval(timerId);
+
+                    document.getElementById("timer").textContent =
+                        "Practice Mode";
+
+                }
+
+                renderQuestion();
+
+            } catch (error) {
+
+                errorMessage.textContent =
+                    error.message;
+
+                errorMessage.classList.remove("hidden");
+
+            } finally {
+
+                loadingMessage.classList.add("hidden");
+
+                startButton.disabled = false;
+
+            }
+
+        }
+
+
+        // DISPLAY QUESTION
+
+        function renderQuestion() {
+
+            answered = false;
+
+            feedback.textContent = "";
+
+            const q = questions[currentIndex];
+
+            document.getElementById("progress").textContent =
+                `Question ${currentIndex + 1} of ${questions.length}`;
+
+            document.getElementById("questionText").textContent =
+                q.question;
+
+            const optionsElement =
+                document.getElementById("options");
+
+            optionsElement.innerHTML = "";
+
+            q.options.forEach((option, index) => {
+
+                const label = document.createElement("label");
+
+                const radio = document.createElement("input");
+
+                radio.type = "radio";
+                radio.name = "answer";
+                radio.value = index;
+
+                label.appendChild(radio);
+
+                label.appendChild(
+                    document.createTextNode(" " + option)
+                );
+
+                optionsElement.appendChild(label);
+
+            });
+
+            document.getElementById("submitButton")
+                .classList.remove("hidden");
+
+            document.getElementById("nextButton")
+                .classList.add("hidden");
+
+            document.getElementById("finishButton")
+                .classList.add("hidden");
+
+        }
+
+
+        // CHECK ANSWER
+
+        function checkAnswer() {
+
+            if (answered) return;
+
+            const selected = document.querySelector(
+                'input[name="answer"]:checked'
+            );
+
+            if (!selected) {
+
+                feedback.textContent =
+                    "Please select an answer first.";
+
+                return;
+
+            }
+
+            answered = true;
+
+            attemptedCount++;
+
+            const q = questions[currentIndex];
+
+            const correct =
+                Number(selected.value) === Number(q.answer);
+
+            if (correct) {
+                score++;
+            }
+
+            document.getElementById("score").textContent =
+                `Score: ${score}`;
+
+            if (isTestMode) {
+
+                feedback.textContent =
+                    "Answer recorded.";
+
+            } else {
+
+                feedback.textContent =
+                    (correct ? "Correct answer! " : "Incorrect. ") +
+                    "\nCorrect answer: " + q.options[q.answer] +
+                    "\nExplanation: " + q.explanation;
+
+            }
+
+            document.getElementById("submitButton")
+                .classList.add("hidden");
+
+            if (currentIndex === questions.length - 1) {
+
+                document.getElementById("finishButton")
+                    .classList.remove("hidden");
+
+            } else {
+
+                document.getElementById("nextButton")
+                    .classList.remove("hidden");
+
+            }
+
+        }
+
+
+        // NEXT QUESTION
+
+        function nextQuestion() {
+
+            if (!answered) return;
+
+            currentIndex++;
+
+            renderQuestion();
+
+        }
+
+
+        // TIMER
+
+        function updateTimer() {
+
+            const minutes =
+                Math.floor(secondsLeft / 60);
+
+            const seconds =
+                secondsLeft % 60;
+
+            document.getElementById("timer").textContent =
+                `Time: ${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+
+        }
+
+
+        // SHOW RESULTS
+
+        function showResults() {
+
+            if (resultSection.classList.contains("hidden") === false) {
+                return;
+            }
+
+            if (questions.length === 0) return;
+
+            clearInterval(timerId);
+
+            quizSection.classList.add("hidden");
+
+            resultSection.classList.remove("hidden");
+
+            const percentage = Math.round(
+                (score / questions.length) * 100
+            );
+
+            document.getElementById("resultText").textContent =
+
+                `Score: ${score} out of ${questions.length}\n` +
+
+                `Accuracy: ${percentage}%\n` +
+
+                `Questions attempted: ${attemptedCount}\n` +
+
+                `Mode: ${isTestMode ? "Timed Test" : "Practice"}`;
+
+        }
+
+
+        // RESET PRACTICE
+
+        function resetPractice() {
+
+            clearInterval(timerId);
+
+            questions = [];
+
+            currentIndex = 0;
+            score = 0;
+            answered = false;
+            attemptedCount = 0;
+
+            resultSection.classList.add("hidden");
+
+            quizSection.classList.add("hidden");
+
+            setupSection.classList.remove("hidden");
+
+            feedback.textContent = "";
+
+            errorMessage.classList.add("hidden");
+
+        }
+
+    </script>
+
+</body>
+
+</html>

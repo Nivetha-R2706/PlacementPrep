@@ -1,0 +1,615 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PlacementPrep - Technical Preparation</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            background: #f4f6fb !important;
+            color: #222 !important;
+        }
+
+        .technical-container {
+            max-width: 1000px;
+            margin: 35px auto;
+            padding: 25px;
+            background: #ffffff !important;
+            color: #222 !important;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.10);
+        }
+
+        .technical-container h1 {
+            color: #172554 !important;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .technical-subtitle {
+            text-align: center;
+            color: #555 !important;
+            margin-bottom: 30px;
+        }
+
+        .filter-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .filter-section label {
+            display: block;
+            color: #222 !important;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .filter-section select {
+            width: 100%;
+            padding: 12px;
+            color: #222 !important;
+            background: #fff !important;
+            border: 1px solid #bbb;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        .mode-section,
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .technical-container button {
+            padding: 12px 22px;
+            background: #2563eb !important;
+            color: #ffffff !important;
+            border: none;
+            border-radius: 7px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .technical-container button:hover {
+            background: #1d4ed8 !important;
+        }
+
+        .status-message {
+            text-align: center;
+            color: #444 !important;
+            font-size: 17px;
+            margin: 25px 0;
+        }
+
+        .progress-text {
+            text-align: center;
+            color: #1e40af !important;
+            font-weight: bold;
+            margin: 15px;
+        }
+
+        #timer {
+            text-align: center;
+            color: #dc2626 !important;
+            font-weight: bold;
+            font-size: 18px;
+            margin: 15px;
+        }
+
+        .question-card {
+            background: #ffffff !important;
+            color: #222 !important;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 20px;
+        }
+
+        .question-meta {
+            color: #555 !important;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .question-text {
+            color: #111 !important;
+            font-size: 19px;
+            font-weight: bold;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px;
+            margin: 12px 0;
+            background: #ffffff !important;
+            color: #222 !important;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .option:hover {
+            background: #eff6ff !important;
+            border-color: #2563eb;
+        }
+
+        .option input {
+            cursor: pointer;
+            width: 17px;
+            height: 17px;
+            flex-shrink: 0;
+        }
+
+        .feedback {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 7px;
+            line-height: 1.6;
+        }
+
+        .correct {
+            background: #dcfce7 !important;
+            color: #166534 !important;
+        }
+
+        .incorrect {
+            background: #fee2e2 !important;
+            color: #991b1b !important;
+        }
+
+        #result {
+            display: none;
+            text-align: center;
+            background: #eff6ff !important;
+            color: #222 !important;
+            padding: 25px;
+            margin-top: 25px;
+            border-radius: 10px;
+        }
+
+        #result h2,
+        #result h3,
+        #result p {
+            color: #222 !important;
+        }
+
+        .technical-container,
+        .technical-container * {
+            opacity: 1;
+        }
+
+        @media(max-width: 600px) {
+            .technical-container {
+                margin: 12px;
+                padding: 15px;
+            }
+
+            .question-card {
+                padding: 15px;
+            }
+
+            .question-text {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="technical-container">
+
+    <h1>Technical Preparation</h1>
+
+    <p class="technical-subtitle">
+        Practice company-oriented technical questions and improve your skills.
+    </p>
+
+    <div class="filter-section">
+
+        <div>
+            <label for="company">Select Company</label>
+            <select id="company">
+                <option value="All">All Companies</option>
+                <option value="TCS">TCS</option>
+                <option value="Infosys">Infosys</option>
+                <option value="Wipro">Wipro</option>
+                <option value="Accenture">Accenture</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="topic">Select Topic</label>
+            <select id="topic">
+                <option value="All">All Topics</option>
+                <option value="Java">Java</option>
+                <option value="Python">Python</option>
+                <option value="C Programming">C Programming</option>
+                <option value="SQL & DBMS">SQL & DBMS</option>
+                <option value="Data Structures">Data Structures</option>
+                <option value="OOP Concepts">OOP Concepts</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="difficulty">Select Difficulty</label>
+            <select id="difficulty">
+                <option value="All">All Levels</option>
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+            </select>
+        </div>
+
+    </div>
+
+    <div class="mode-section">
+        <button onclick="startPractice()">Practice Mode</button>
+        <button onclick="startTest()">Test Mode</button>
+    </div>
+
+    <p id="status" class="status-message">
+        Select your filters and choose a mode to start.
+    </p>
+
+    <div id="practiceArea" style="display:none;">
+
+        <p id="progress" class="progress-text"></p>
+
+        <p id="timer"></p>
+
+        <div class="question-card">
+
+            <p id="questionMeta" class="question-meta"></p>
+
+            <div id="questionText" class="question-text"></div>
+
+            <div id="options"></div>
+
+            <div id="feedback" class="feedback"></div>
+
+        </div>
+
+        <div class="action-buttons">
+
+            <button id="checkBtn" onclick="checkAnswer()">
+                Check Answer
+            </button>
+
+            <button id="nextBtn"
+                    onclick="nextQuestion()"
+                    style="display:none;">
+                Next Question
+            </button>
+
+        </div>
+
+    </div>
+
+    <div id="result"></div>
+
+    <div class="action-buttons">
+        <button onclick="goBack()">Back to Dashboard</button>
+    </div>
+
+</div>
+
+<script>
+
+let questions = [];
+let currentIndex = 0;
+let score = 0;
+let selectedMode = "practice";
+let answered = false;
+let timerInterval;
+let timeLeft = 0;
+
+async function loadQuestions() {
+
+    const company = document.getElementById("company").value;
+    const topic = document.getElementById("topic").value;
+    const difficulty = document.getElementById("difficulty").value;
+
+    document.getElementById("status").textContent =
+        "Loading questions...";
+
+    document.getElementById("practiceArea").style.display = "none";
+    document.getElementById("result").style.display = "none";
+
+    clearInterval(timerInterval);
+
+    const url = "technical-questions?company=" +
+        encodeURIComponent(company) +
+        "&topic=" + encodeURIComponent(topic) +
+        "&difficulty=" + encodeURIComponent(difficulty);
+
+    try {
+
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error("Server error: " + response.status);
+        }
+
+        const data = await response.json();
+
+        if (!Array.isArray(data)) {
+            throw new Error(data.error || "Invalid response");
+        }
+
+        questions = data;
+
+        if (questions.length === 0) {
+            document.getElementById("status").textContent =
+                "No questions found for this selection.";
+            return false;
+        }
+
+        currentIndex = 0;
+        score = 0;
+
+        document.getElementById("status").textContent =
+            questions.length + " questions loaded successfully.";
+
+        return true;
+
+    } catch (error) {
+
+        document.getElementById("status").textContent =
+            "Unable to load questions. Please check the server.";
+
+        console.error(error);
+
+        return false;
+    }
+}
+
+async function startPractice() {
+
+    selectedMode = "practice";
+
+    const loaded = await loadQuestions();
+
+    if (!loaded) return;
+
+    document.getElementById("practiceArea").style.display = "block";
+    document.getElementById("timer").textContent = "";
+
+    displayQuestion();
+}
+
+async function startTest() {
+
+    selectedMode = "test";
+
+    const loaded = await loadQuestions();
+
+    if (!loaded) return;
+
+    document.getElementById("practiceArea").style.display = "block";
+
+    timeLeft = questions.length * 60;
+
+    startTimer();
+
+    displayQuestion();
+}
+
+function startTimer() {
+
+    clearInterval(timerInterval);
+
+    updateTimer();
+
+    timerInterval = setInterval(function() {
+
+        timeLeft--;
+
+        updateTimer();
+
+        if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            showResult();
+        }
+
+    }, 1000);
+}
+
+function updateTimer() {
+
+    const minutes = Math.floor(timeLeft / 60);
+    const seconds = timeLeft % 60;
+
+    document.getElementById("timer").textContent =
+        "Time Left: " +
+        String(minutes).padStart(2, "0") + ":" +
+        String(seconds).padStart(2, "0");
+}
+
+function displayQuestion() {
+
+    if (currentIndex >= questions.length) {
+        showResult();
+        return;
+    }
+
+    answered = false;
+
+    const q = questions[currentIndex];
+
+    document.getElementById("progress").textContent =
+        "Question " + (currentIndex + 1) +
+        " of " + questions.length;
+
+    document.getElementById("questionMeta").textContent =
+        q.company + " | " + q.topic + " | " + q.difficulty;
+
+    document.getElementById("questionText").textContent =
+        q.question;
+
+    const optionsDiv = document.getElementById("options");
+
+    optionsDiv.innerHTML = "";
+
+    q.options.forEach(function(option, index) {
+
+        const label = document.createElement("label");
+        label.className = "option";
+
+        const radio = document.createElement("input");
+
+        radio.type = "radio";
+        radio.name = "answer";
+        radio.value = index;
+
+        label.appendChild(radio);
+
+        label.appendChild(
+            document.createTextNode(
+                String.fromCharCode(65 + index) + ". " + option
+            )
+        );
+
+        optionsDiv.appendChild(label);
+
+    });
+
+    document.getElementById("feedback").style.display = "none";
+
+    document.getElementById("checkBtn").style.display = "inline-block";
+
+    document.getElementById("nextBtn").style.display = "none";
+
+    document.getElementById("checkBtn").textContent =
+        selectedMode === "test" ? "Submit Answer" : "Check Answer";
+}
+
+function checkAnswer() {
+
+    if (answered) return;
+
+    const selected = document.querySelector(
+        'input[name="answer"]:checked'
+    );
+
+    if (!selected) {
+        alert("Please select an answer.");
+        return;
+    }
+
+    answered = true;
+
+    const chosen = Number(selected.value);
+
+    const q = questions[currentIndex];
+
+    const isCorrect = chosen === Number(q.answer);
+
+    if (isCorrect) {
+        score++;
+    }
+
+    const feedback = document.getElementById("feedback");
+
+    if (selectedMode === "practice") {
+
+        feedback.className =
+            "feedback " + (isCorrect ? "correct" : "incorrect");
+
+        feedback.innerHTML =
+            (isCorrect ? "Correct Answer!" : "Incorrect Answer!") +
+            "<br><br><b>Explanation:</b> " +
+            escapeHTML(q.explanation || "No explanation available.");
+
+        feedback.style.display = "block";
+
+    } else {
+
+        feedback.className = "feedback correct";
+
+        feedback.textContent = "Answer submitted successfully.";
+
+        feedback.style.display = "block";
+    }
+
+    document.querySelectorAll('input[name="answer"]').forEach(
+        function(input) {
+            input.disabled = true;
+        }
+    );
+
+    document.getElementById("checkBtn").style.display = "none";
+
+    document.getElementById("nextBtn").style.display = "inline-block";
+}
+
+function nextQuestion() {
+
+    currentIndex++;
+
+    if (currentIndex >= questions.length) {
+        showResult();
+    } else {
+        displayQuestion();
+    }
+}
+
+function showResult() {
+
+    clearInterval(timerInterval);
+
+    document.getElementById("practiceArea").style.display = "none";
+
+    const result = document.getElementById("result");
+
+    const percentage = Math.round(
+        (score / questions.length) * 100
+    );
+
+    result.innerHTML =
+        "<h2>Test Completed!</h2>" +
+        "<p>Total Questions: " + questions.length + "</p>" +
+        "<p>Correct Answers: " + score + "</p>" +
+        "<p>Wrong / Unanswered: " +
+        (questions.length - score) + "</p>" +
+        "<h3>Score: " + percentage + "%</h3>" +
+        "<button onclick='startPractice()'>Practice Again</button>";
+
+    result.style.display = "block";
+}
+
+function escapeHTML(value) {
+
+    const div = document.createElement("div");
+
+    div.textContent = value;
+
+    return div.innerHTML;
+}
+
+function goBack() {
+
+    window.location.href = "dashboard.html";
+}
+
+</script>
+
+</body>
+</html>
